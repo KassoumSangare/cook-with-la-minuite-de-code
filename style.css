@@ -1,0 +1,380 @@
+/* ################### */
+/* Global */
+/* ################### */
+
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap');
+
+* {
+  box-sizing: border-box;
+  padding: 0;
+  margin: 0;
+  font-family: 'Poppins', sans-serif;
+  text-decoration: none;
+  outline: none;
+  border: none;
+  list-style: none;
+  scroll-behavior: smooth;
+}
+
+:root {
+  --accent: crimson;
+  --accent2: rgb(120, 11, 33);
+  --bg: #fff;
+  --text: #333;
+}
+
+body {
+  color: var(--text);
+  background: var(--bg);
+  overflow-x: hidden;
+}
+
+section {
+  padding: 80px 10%;
+}
+
+img {
+  width: 100%;
+}
+
+.btn {
+  background-color: var(--accent);
+  border: 1px solid var(--accent);
+  padding: 10px 20px;
+  color: var(--bg);
+  transition: 0.3s ease-in-out;
+  font-size: 1rem;
+  border-radius: 7px;
+  display: inline-block;
+}
+
+.btn:hover {
+  background-color: var(--accent2);
+}
+
+/* ########### */
+/* Heading */
+/* ########### */
+.heading {
+  text-align: center;
+  margin-bottom: 2rem;
+}
+.heading h2 {
+  text-transform: uppercase;
+  font-size: clamp(25px, 5vw, 40px);
+  text-shadow: 0.5px 0.5px 0.5px rgb(163, 61, 54);
+}
+.heading span {
+  color: var(--accent);
+}
+
+/* ########### */
+/* Navigation */
+/* ########### */
+nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  padding: 1rem 2rem;
+  background-color: var(--bg);
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 9999;
+  box-shadow: 0 1px 5px rgba(0, 0, 0, 0.1);
+}
+
+.logo {
+  color: var(--text);
+  font-weight: 700;
+  font-size: 1.8rem;
+}
+.logo span {
+  color: var(--accent);
+}
+
+nav ul {
+  display: flex;
+  gap: 1.2rem;
+}
+
+nav ul li a {
+  color: var(--accent);
+  font-weight: 600;
+  transition: 0.3s;
+  position: relative;
+}
+
+nav ul li a:hover,
+nav ul li a.active {
+  color: var(--accent2);
+}
+
+/* Ligne décorative du lien actif */
+nav ul li a.active::after {
+  content: '';
+  position: absolute;
+  bottom: -5px;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background: var(--accent2);
+  border-radius: 5px;
+}
+
+.burger-menu {
+  font-size: 2rem;
+  color: var(--accent);
+  cursor: pointer;
+  display: none;
+  z-index: 10000;
+  transition: 0.3s;
+}
+.burger-menu:hover {
+  color: var(--accent2);
+}
+
+/* ########### */
+/* Animation burger */
+/* ########### */
+.burger-menu i {
+  transition: transform 0.3s ease;
+}
+
+.burger-menu.active i {
+  transform: rotate(90deg);
+}
+
+/* ########### */
+/* Home */
+/* ########### */
+#home {
+  display: flex;
+  align-items: center;
+  min-height: 100vh;
+  background-image: url(./images/bg.jpg);
+  background-position: center;
+  background-size: cover;
+  background-repeat: no-repeat;
+  color: var(--text);
+}
+
+.home-content {
+  max-width: 600px;
+}
+
+.home-content .subtitle {
+  display: inline-block;
+  margin: 1.5rem 0.5rem 0;
+  padding: 0.5rem 1rem;
+  color: var(--accent);
+  background-color: rgb(243, 199, 208);
+  border-radius: 7px;
+}
+
+.home-content h1 {
+  font-size: clamp(28px, 6vw, 60px);
+}
+
+.home-content h1 span {
+  color: var(--accent);
+}
+
+.home-content p {
+  margin: 1rem 0 2rem 0;
+  line-height: 1.6;
+}
+
+/* ########### */
+/* Services */
+/* ########### */
+.service-contenair {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 2rem;
+}
+
+.service-box {
+  text-align: center;
+  padding: 1rem;
+  border-radius: 10px;
+  transition: 0.3s;
+}
+
+.service-box:hover {
+  background-color: rgba(220, 20, 60, 0.05);
+}
+
+.service-box h3 {
+  font-size: 1.3rem;
+  margin-top: 1rem;
+}
+
+.service-box p {
+  margin-top: 1rem;
+  line-height: 1.6;
+}
+
+/* ########### */
+/* Chefs */
+/* ########### */
+.chefs-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1.5rem;
+}
+
+.chefs-box {
+  position: relative;
+  overflow: hidden;
+  border-radius: 10px;
+  transition: 0.3s;
+}
+
+.chefs-box img {
+  width: 100%;
+  height: 420px;
+  object-fit: cover;
+}
+
+.box-content {
+  position: absolute;
+  top: -100%;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  padding: 20px;
+  text-align: center;
+  padding-top: 8rem;
+  background: rgba(255, 243, 243, 0.9);
+  transition: 0.3s ease-in-out;
+}
+
+.chefs-box:hover .box-content {
+  top: 0;
+}
+
+.box-content h3 {
+  font-size: clamp(17px, 5vw, 25px);
+}
+
+.box-content p {
+  margin: 1rem 0 2rem 0;
+}
+
+/* ########### */
+/* Contact */
+/* ########### */
+.contact-contenair form {
+  width: 100%;
+  max-width: 700px;
+  margin: 0 auto;
+}
+
+.contact-contenair form input,
+.contact-contenair form textarea {
+  padding: 1rem;
+  border: 1px solid #898989;
+  width: 100%;
+  margin-bottom: 1rem;
+  border-radius: 7px;
+  font-size: 1rem;
+}
+
+.contact-contenair form input:focus,
+.contact-contenair form textarea:focus {
+  border-color: var(--accent);
+}
+
+.contact-contenair form textarea {
+  height: 150px;
+  resize: none;
+}
+
+/* ########### */
+/* Footer */
+/* ########### */
+.copy {
+  height: 60px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: var(--accent);
+  color: var(--bg);
+  font-weight: 500;
+}
+
+.copy span {
+  color: #333;
+  font-weight: 700;
+}
+
+/* ########### */
+/* Responsive */
+/* ########### */
+
+/* Tablette */
+@media screen and (max-width: 992px) {
+  section {
+    padding: 60px 6%;
+  }
+  nav ul {
+    gap: 1rem;
+  }
+  .home-content {
+    max-width: 90%;
+  }
+}
+
+/* Mobile */
+@media screen and (max-width: 768px) {
+  .burger-menu {
+    display: block;
+  }
+
+  nav ul {
+    position: absolute;
+    top: 100%;
+    right: -100%;
+    flex-direction: column;
+    width: 250px;
+    background: var(--bg);
+    box-shadow: -2px 0 5px rgba(0, 0, 0, 0.1);
+    transition: 0.3s ease;
+    padding-top: 2rem;
+  }
+
+  nav ul.active {
+    right: 0;
+  }
+
+  nav ul li {
+    margin: 1rem 0;
+  }
+
+  #home {
+    background-position: center;
+    text-align: center;
+    justify-content: center;
+  }
+
+  .home-content {
+    text-align: center;
+  }
+
+  .service-contenair,
+  .chefs-container {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Très petit écran */
+@media screen and (max-width: 480px) {
+  .home-content h1 {
+    font-size: 1.8rem;
+  }
+  .btn {
+    padding: 8px 14px;
+  }
+}
